@@ -1,9 +1,18 @@
 const pool = require('../config/database');
 
 async function obterTodos() {
-    const resultado = await pool.query(
-        'SELECT * FROM livros ORDER BY id'
-    );
+    const resultado = await pool.query(`
+        SELECT 
+            livros.id,
+            livros.titulo,
+            livros.ano_publicacao,
+            autores.nome AS autor,
+            categorias.nome AS categoria
+        FROM livros
+        JOIN autores ON livros.autor_id = autores.id
+        JOIN categorias ON livros.categoria_id = categorias.id
+        ORDER BY livros.id
+    `);
 
     return resultado.rows;
 }
